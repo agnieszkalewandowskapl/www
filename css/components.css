@@ -1,0 +1,114 @@
+/* ---------- Layout ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--size-content-width)) minmax(0, 1fr);
+  column-gap: 0;
+  padding: 88px 0 0;
+}
+.page__nav { grid-column: 1; display: flex; justify-content: flex-end; align-items: flex-start; padding: 16px var(--size-menu-gap) 0 24px; }
+.page__main { grid-column: 2; display: flex; flex-direction: column; gap: var(--spacing-block); min-width: 0; }
+
+/* ---------- Side menu ---------- */
+.side-menu { position: sticky; top: 104px; display: flex; flex-direction: column; gap: var(--spacing-section); width: max-content; }
+/* Links start level with the first heading line below the profile, on every page */
+.side-menu__list { margin-top: 78px; display: flex; flex-direction: column; gap: var(--spacing-xs); font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); }
+.side-menu__link { white-space: nowrap; text-decoration: none; color: var(--color-text-muted); transition: color 150ms ease; }
+.side-menu__link[aria-current="page"] { color: var(--color-text); font-weight: var(--font-weight-medium); }
+
+/* ---------- Profile (avatar + name) ---------- */
+.profile { display: flex; align-items: center; gap: var(--spacing-md); }
+.profile__avatar { width: var(--size-avatar); height: var(--size-avatar); border-radius: 50%; object-fit: cover; }
+.profile__name { font-size: 14px; font-weight: var(--font-weight-medium); letter-spacing: -0.14px; line-height: var(--text-caption-lh); }
+.profile__role { font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); line-height: var(--text-caption-lh); color: var(--color-text-muted); }
+
+/* ---------- Sections ---------- */
+.stack { display: flex; flex-direction: column; gap: var(--spacing-section); }
+.section { display: flex; flex-direction: column; gap: var(--spacing-2xl); scroll-margin-top: 88px; }
+.section__head { display: flex; flex-direction: column; gap: var(--spacing-md); }
+/* gap modifiers: must come after .section / .section__head */
+.section--sm  { gap: var(--spacing-sm); }
+.section--md  { gap: var(--spacing-md); }
+.section--xl  { gap: var(--spacing-xl); }
+.section--4xl { gap: var(--spacing-4xl); }
+.label { color: var(--color-text); }
+.lead { display: flex; flex-direction: column; gap: var(--spacing-md); line-height: var(--text-body-lh-relaxed); }
+
+/* ---------- Subpage title ---------- */
+.lead-title { color: var(--color-text); }
+.lead-title, .lead-text { line-height: var(--text-body-lh-relaxed); }
+
+/* ---------- Text link ---------- */
+.link { letter-spacing: -0.14px; text-decoration: underline; text-decoration-color: var(--color-link-underline); text-decoration-thickness: 1px; text-decoration-skip-ink: none; text-underline-position: from-font; transition: text-decoration-color 150ms ease; }
+.link:visited, .link:active { text-decoration-color: var(--color-link-underline); }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
+
+/* ---------- Dot separator ---------- */
+.dot-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); line-height: var(--text-body-lh-relaxed); }
+.dot-list--tight { row-gap: 0; }
+.dot-list > li { display: inline-flex; align-items: center; gap: var(--spacing-sm); white-space: nowrap; }
+.dot-list > li:not(:last-child)::after,
+.dot-stack > li::before,
+.dot-sep::before {
+  content: ""; width: var(--size-dot); height: var(--size-dot); flex: none;
+  background: radial-gradient(circle, var(--color-text-muted) 2px, transparent 2.5px);
+}
+/* Vertical list, one dot per item */
+.dot-stack { display: flex; flex-direction: column; gap: var(--spacing-xs); line-height: var(--text-body-lh-relaxed); }
+.dot-stack > li { display: flex; align-items: center; gap: var(--spacing-sm); }
+.dot-sep { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
+
+/* ---------- Numbered feature list ---------- */
+.features { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.feature { display: flex; gap: var(--spacing-xl); }
+.feature__num { width: 24px; flex: none; color: var(--color-text); }
+.feature__body { display: flex; flex-direction: column; gap: var(--spacing-xs); min-width: 0; }
+.note { color: var(--color-text); }
+
+/* ---------- Footer ---------- */
+/* Footer sits --spacing-footer-gap below content: the flex gap above it, adjusted by this margin. */
+.footer { max-width: var(--size-container-max); margin-top: calc(var(--spacing-footer-gap) - var(--spacing-block)); }
+.footer__inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 24px var(--spacing-4xl);
+  padding: var(--spacing-4xl) 0 var(--spacing-section);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); color: var(--color-text-muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .page { grid-template-columns: minmax(0, 1fr); padding: 24px clamp(20px, 6vw, 48px) 0; max-width: calc(var(--size-content-width) + 2 * 48px); margin: 0 auto; row-gap: 72px; }
+  .page__nav, .page__main { grid-column: 1; }
+  .page__nav { padding: 0; display: block; }
+  .side-menu { position: static; width: auto; flex-direction: row; align-items: center; gap: var(--spacing-xl); }
+  .side-menu__list { margin-top: 0; flex-direction: row; gap: var(--spacing-xl); }
+  .page__main { gap: 72px; }
+  .br-desktop { display: none; }
+  .lead-title, .lead-text { text-wrap: pretty; }
+  /* Footer grows to fill short pages and keeps its content at the bottom */
+  .footer { margin-top: calc(var(--spacing-footer-gap) - 72px); flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+  .footer__inner { padding-bottom: var(--spacing-4xl); }
+  /* Short pages (e.g. kontakt): footer stays at the bottom of the viewport */
+  .page { min-height: 100vh; min-height: 100dvh; grid-template-rows: auto 1fr; }
+}
+@media (max-width: 520px) {
+  .dot-list > li { white-space: normal; }
+}
+
+/* ---------- Hover (pointer devices only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .side-menu__link:hover { color: var(--color-text); }
+  .link:hover { text-decoration-color: var(--color-text); }
+}
+
+/* ---------- Entrance (once, on load) ---------- */
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+.stack > * { animation: enter 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+.stack > :nth-child(2) { animation-delay: 50ms; }
+.stack > :nth-child(3) { animation-delay: 90ms; }
+.stack > :nth-child(4) { animation-delay: 120ms; }
+.stack > :nth-child(5) { animation-delay: 140ms; }
+.stack > :nth-child(n+6) { animation-delay: 160ms; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes enter { from { opacity: 0; } }
+}
