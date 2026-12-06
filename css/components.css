@@ -31,7 +31,6 @@
 .section--xl  { gap: var(--spacing-xl); }
 .section--4xl { gap: var(--spacing-4xl); }
 .label { color: var(--color-text); }
-.lead { display: flex; flex-direction: column; gap: var(--spacing-md); line-height: var(--text-body-lh-relaxed); }
 
 /* ---------- Subpage title ---------- */
 .lead-title { color: var(--color-text); }
@@ -39,10 +38,9 @@
 
 /* ---------- Text link ---------- */
 .link { letter-spacing: -0.14px; text-decoration: underline; text-decoration-color: var(--color-link-underline); text-decoration-thickness: 1px; text-decoration-skip-ink: none; text-underline-position: from-font; transition: text-decoration-color 150ms ease; }
-.link:visited, .link:active { text-decoration-color: var(--color-link-underline); }
 /* Links share a row with a dot between them; when one wraps to its own line the dot is clipped away */
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
-.link-wrap { overflow: hidden; }
+.link-wrap { overflow: hidden; padding: 6px; margin: -6px; } /* padding keeps the focus ring from being clipped */
 .link-wrap__inner { display: flex; flex-wrap: wrap; row-gap: var(--spacing-xs); margin-left: -24px; }
 .link-wrap__item { position: relative; padding-left: 24px; }
 
@@ -76,8 +74,6 @@
 /* Footer sits --spacing-footer-gap below content: the flex gap above it, adjusted by this margin. */
 .footer { max-width: var(--size-container-max); margin-top: calc(var(--spacing-footer-gap) - var(--spacing-block)); }
 .footer__inner {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: 24px var(--spacing-4xl);
   padding: var(--spacing-4xl) 0 var(--spacing-section);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); color: var(--color-text-muted);

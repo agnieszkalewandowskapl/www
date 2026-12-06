@@ -21,7 +21,6 @@
   --color-bg: #fdfdfc;
   --color-text: #0a090b;
   --color-text-muted: #5f5f61;
-  --color-text-subtle: #505052;
   --color-border: #e5e5e5;
   --color-link-underline: #ADADAD;
 
@@ -29,8 +28,6 @@
   --font-family-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --text-caption-size: 12px;
-  --text-caption-tracking: -0.12px;
   --text-caption-lh: 1.4;
   --text-small-size: 13px;
   --text-small-tracking: -0.26px;
