@@ -11,7 +11,7 @@
 /* ---------- Side menu ---------- */
 .side-menu { position: sticky; top: 104px; display: flex; flex-direction: column; gap: var(--spacing-section); width: max-content; }
 /* Links start level with the first heading line below the profile, on every page */
-.side-menu__list { margin-top: 78px; display: flex; flex-direction: column; gap: var(--spacing-xs); font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); }
+.side-menu__list { margin-top: 83px; display: flex; flex-direction: column; gap: var(--spacing-xs); font-size: var(--text-small-size); letter-spacing: var(--text-small-tracking); }
 .side-menu__link { white-space: nowrap; text-decoration: none; color: var(--color-text-muted); transition: color 150ms ease; }
 .side-menu__link[aria-current="page"] { color: var(--color-text); font-weight: var(--font-weight-medium); }
 
@@ -40,7 +40,11 @@
 /* ---------- Text link ---------- */
 .link { letter-spacing: -0.14px; text-decoration: underline; text-decoration-color: var(--color-link-underline); text-decoration-thickness: 1px; text-decoration-skip-ink: none; text-underline-position: from-font; transition: text-decoration-color 150ms ease; }
 .link:visited, .link:active { text-decoration-color: var(--color-link-underline); }
+/* Links share a row with a dot between them; when one wraps to its own line the dot is clipped away */
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); }
+.link-wrap { overflow: hidden; }
+.link-wrap__inner { display: flex; flex-wrap: wrap; row-gap: var(--spacing-xs); margin-left: -24px; }
+.link-wrap__item { position: relative; padding-left: 24px; }
 
 /* ---------- Dot separator ---------- */
 .dot-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-sm); line-height: var(--text-body-lh-relaxed); }
@@ -48,13 +52,17 @@
 .dot-list > li { display: inline-flex; align-items: center; gap: var(--spacing-sm); white-space: nowrap; }
 .dot-list > li:not(:last-child)::after,
 .dot-stack > li::before,
+.link-wrap__item::before,
 .dot-sep::before {
   content: ""; width: var(--size-dot); height: var(--size-dot); flex: none;
   background: radial-gradient(circle, var(--color-text-muted) 2px, transparent 2.5px);
 }
 /* Vertical list, one dot per item */
 .dot-stack { display: flex; flex-direction: column; gap: var(--spacing-xs); line-height: var(--text-body-lh-relaxed); }
-.dot-stack > li { display: flex; align-items: center; gap: var(--spacing-sm); }
+.dot-stack > li { display: flex; align-items: flex-start; gap: var(--spacing-sm); }
+/* Dot sits level with the first text line when an item wraps */
+.link-wrap__item::before { position: absolute; left: 8px; top: calc((1lh - var(--size-dot)) / 2); }
+.dot-stack > li::before { margin-top: calc((1lh - var(--size-dot)) / 2); }
 .dot-sep { display: inline-flex; align-items: center; gap: var(--spacing-sm); }
 
 /* ---------- Numbered feature list ---------- */
