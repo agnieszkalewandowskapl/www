@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agnieszkalewandowska.pl/sitemap.xml
