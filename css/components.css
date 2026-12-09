@@ -83,12 +83,12 @@
 @media (max-width: 1180px) {
   .page { grid-template-columns: minmax(0, 1fr); --page-pad: clamp(20px, 6vw, 48px); padding: 8px var(--page-pad) 0; max-width: calc(var(--size-content-width) + 2 * 48px); margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
   .page__nav, .page__main { grid-column: 1; }
-  /* Sticky top bar: hides on scroll down, returns on scroll up (js/nav.js toggles data-hidden) */
-  .page__nav { display: block; position: sticky; top: 0; z-index: 10; margin: 0 calc(-1 * var(--page-pad)); padding: 16px var(--page-pad); background: var(--color-bg); border-bottom: 1px solid transparent;
-    transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease; }
-  .page__nav[data-scrolled] { border-bottom-color: var(--color-border); }
-  .page__nav[data-hidden] { transform: translateY(-100%); visibility: hidden;
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 200ms; }
+  /* Sticky top bar: always visible, page content blurs beneath it as it scrolls past */
+  .page__nav { display: block; position: sticky; top: 0; z-index: 10; margin: 0 calc(-1 * var(--page-pad)) -28px; padding: 16px var(--page-pad) 44px;
+    /* extra 28px at the bottom is only the fade zone: the mask dissolves bar and blur so no edge shows */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    background: rgb(253 253 252 / 0.35); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .page__nav { background: var(--color-bg); } }
   .side-menu { position: static; width: auto; flex-direction: row; align-items: center; gap: var(--spacing-xl); }
   .side-menu__list { margin-top: 0; flex-direction: row; gap: var(--spacing-xl); }
   .page__main { gap: 72px; }
@@ -100,9 +100,6 @@
   /* Short pages (e.g. kontakt): footer stays at the bottom of the viewport */
   .page { min-height: 100vh; min-height: 100dvh; }
   .page__main { flex: 1; }
-}
-@media (max-width: 1180px) and (prefers-reduced-motion: reduce) {
-  .page__nav[data-hidden] { transform: none; opacity: 0; transition: opacity 150ms ease, visibility 0s 150ms; }
 }
 @media (max-width: 520px) {
   .dot-list > li { white-space: normal; }
