@@ -122,5 +122,9 @@
       </footer>
     </main>
   </div>
+  <script>
+    var nav = document.querySelector('.page__nav');
+    addEventListener('scroll', function () { nav.classList.toggle('is-scrolled', scrollY > 0); }, { passive: true });
+  </script>
 </body>
 </html>
